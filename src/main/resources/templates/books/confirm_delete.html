@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Delete Book</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 32px; }
+    </style>
+</head>
+<body>
+<h1>Delete Book</h1>
+<p>Are you sure you want to delete:</p>
+<p><strong th:text="${book.title}">Title</strong> by <span th:text="${book.author}">Author</span></p>
+
+<form th:action="@{|/books/${book.id}/delete|}" method="post">
+    <button type="submit">Yes, delete</button>
+    <a th:href="@{/}">Cancel</a>
+</form>
+</body>
+</html>

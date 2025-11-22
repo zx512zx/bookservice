@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Book Search</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 32px; }
+        input[type="text"] { width: 320px; padding: 8px; }
+        button { padding: 8px 12px; margin-left: 8px; }
+        table { border-collapse: collapse; margin-top: 20px; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #f4f4f4; }
+        .message { margin-top: 16px; font-weight: bold; }
+        .actions a { margin-right: 8px; }
+    </style>
+</head>
+<body>
+<h1>Book Search</h1>
+
+<p><a th:href="@{/books/new}">Add new book</a></p>
+
+<form method="post" th:action="@{/search}">
+    <input type="text" name="query" th:value="${query}" placeholder="Enter author or book title" />
+    <button type="submit" name="action" value="search">Search</button>
+    <button type="submit" name="action" value="showAll">Show all</button>
+</form>
+
+<div class="message" th:if="${message}" th:text="${message}"></div>
+
+<div th:if="${books}">
+    <table>
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Short info</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="book : ${books}">
+            <td th:text="${book.title}">Title</td>
+            <td th:text="${book.author}">Author</td>
+            <td th:text="${book.shortInfo}">Short info</td>
+            <td class="actions">
+                <a th:href="@{|/books/${book.id}/edit|}">Edit</a>
+                <a th:href="@{|/books/${book.id}/delete|}">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

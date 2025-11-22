@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Edit Book</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 32px; }
+        input[type="text"], textarea { width: 400px; padding: 8px; }
+        label { display: block; margin-top: 12px; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+<h1>Edit Book</h1>
+<form th:action="@{|/books/${book.id}|}" th:object="${book}" method="post">
+    <label>Title:
+        <input type="text" th:field="*{title}" />
+        <div class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+    </label>
+
+    <label>Author:
+        <input type="text" th:field="*{author}" />
+        <div class="error" th:if="${#fields.hasErrors('author')}" th:errors="*{author}"></div>
+    </label>
+
+    <label>Short info:
+        <textarea th:field="*{shortInfo}" rows="4"></textarea>
+        <div class="error" th:if="${#fields.hasErrors('shortInfo')}" th:errors="*{shortInfo}"></div>
+    </label>
+
+    <button type="submit">Save</button>
+    <a th:href="@{/}">Cancel</a>
+</form>
+</body>
+</html>

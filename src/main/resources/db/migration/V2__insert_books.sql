@@ -1,6 +1,7 @@
-INSERT INTO books (title, author, short_info) VALUES
-                                                  ('The Hobbit', 'J.R.R. Tolkien', 'A fantasy novel about Bilbo Baggins'' adventure.'),
-                                                  ('1984', 'George Orwell', 'Dystopian novel about surveillance and totalitarianism.'),
-                                                  ('Clean Code', 'Robert C. Martin', 'A handbook of agile software craftsmanship.'),
-                                                  ('Effective Java', 'Joshua Bloch', 'Best practices for writing robust Java code.'),
-                                                  ('The Pragmatic Programmer', 'Andrew Hunt and David Thomas', 'Practical tips for modern software development.');
+INSERT INTO books (title, author, short_info) VALUES 
+                                                  ('Евгений Онегин', 'Александр Сергеевич Пушкин', 'Роман в стихах, который считается вершиной творчества Пушкина и «энциклопедией русской жизни»'),
+                                                  ('Капитанская дочка', 'Александр Сергеевич Пушкин', 'Роман о крестьянском восстании Емельяна Пугачева в XVIII веке.'),
+                                                  ('Мертвые души', 'Гоголь', 'Поэма в прозе о похождениях героя по разным кругам российского общества, с глубокими лирическими отступлениями о России и русских, считается ключом к пониманию русской души'),
+                                                  ('Война и мир', 'Лев Николаевич Толстой', 'Эпический роман, описывающий судьбы нескольких русских семей на фоне войны с Наполеоном. В книге затрагиваются темы любви, предательства, измен и войны.'),
+                                                  ('Братья Карамазовы', 'Федор Михайлович Достоевский', 'Философский роман-триллер, в котором раскрываются вопросы добра и зла, свободы воли, веры, правосудия и милосердия через судьбы трех братьев Карамазовых.');
+
